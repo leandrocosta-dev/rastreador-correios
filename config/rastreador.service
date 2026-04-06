@@ -1,0 +1,26 @@
+[Unit]
+Description=Rastreador de Encomendas Correios
+After=network.target
+
+[Service]
+Type=simple
+User=claude
+WorkingDirectory=/home/claude/rastreador-correios
+Environment="PATH=/home/claude/rastreador-correios/venv/bin"
+ExecStart=/home/claude/rastreador-correios/venv/bin/python -m flask run --host=0.0.0.0 --port=5000
+
+# Reiniciar automaticamente em caso de falha
+Restart=always
+RestartSec=10
+
+# Logs
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=rastreador
+
+# Limites de segurança
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
